@@ -1,0 +1,1 @@
+{ "name": "technical-analysis-intro", "private": true, "type": "module", "scripts": { "test": "node --test" } }
