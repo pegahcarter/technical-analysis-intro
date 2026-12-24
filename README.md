@@ -1,5 +1,7 @@
 # Intro to Technical Analysis
 
+[![Test](https://github.com/pegahcarter/technical-analysis-intro/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/pegahcarter/technical-analysis-intro/actions/workflows/test.yml)
+
 An interactive introduction to reading price charts, written for people who trade on the news: https://pegahcarter.github.io/technical-analysis-intro/
 
 It covers what the research says, two moving average lessons, a gallery of other tools, three Ichimoku lessons, a short quiz, a live chart, a list of places to keep learning and a suggested workstation. Every lesson marks where its rule would have bought and sold. The examples were picked because they are clear, so they look better than an average trade would. This is for learning and is not financial advice.
@@ -27,6 +29,7 @@ node --test
 - `js/chart.js`, `js/gallery.js`, `js/live.js`: the charts
 - `js/progress.js`: the section toolbar and the reading time meter
 - `data/`: price history, written by `scripts/fetch_data.py`
+- `.github/workflows/test.yml`: runs the tests on every pull request and push to `main`
 - `test/ta-indicators.json`: expected indicator values, written by `scripts/make_fixture.py`
 
 ## Credits
