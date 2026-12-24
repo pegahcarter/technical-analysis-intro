@@ -28,6 +28,7 @@ node --test
 - `js/indicators.js`: the indicator math, tested against [ta-indicators](https://github.com/pegahcarter/ta-indicators)
 - `js/chart.js`, `js/gallery.js`, `js/live.js`: the charts
 - `js/progress.js`: the section toolbar and the reading time meter
+- `images/preview.png`: the picture shown when the site is shared, and in this README
 - `data/`: price history, written by `scripts/fetch_data.py`
 - `.github/workflows/test.yml`: runs the tests on every pull request and push to `main`
 - `test/ta-indicators.json`: expected indicator values, written by `scripts/make_fixture.py`
