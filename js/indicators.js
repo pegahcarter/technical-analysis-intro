@@ -13,16 +13,6 @@ const smooth = (src, alpha) => {
   return src.map((v, i) => (prev = i ? alpha * v + (1 - alpha) * prev : v));
 };
 
-export const ema = (src, n) => smooth(src, 2 / (n + 1));
-
-export const macd = (close, fast = 12, slow = 26, signal = 9) => {
-  const a = ema(close, fast);
-  const b = ema(close, slow);
-  const line = a.map((v, i) => v - b[i]);
-  const sig = ema(line, signal);
-  return { line, signal: sig, hist: line.map((v, i) => v - sig[i]) };
-};
-
 export const rsi = (close, n = 14) => {
   const change = close.map((v, i) => (i ? v - close[i - 1] : 0));
   const up = smooth(change.map((c) => Math.max(c, 0)), 1 / n);

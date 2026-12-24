@@ -146,10 +146,9 @@ export const arrow = (time, side, text = side.toUpperCase()) => ({
 
 /**
  * A lesson chart. `view` holds full-length arrays that line up with `bars`:
- *   lines   [{ key, name, color, values, pane?, width?, hist?, shift? }]
+ *   lines   [{ key, name, color, values, width?, shift? }]
  *   cloud   { a, b, shift }, drawn `shift` bars ahead
  *   holding true / false / null per bar
- *   links   [{ from, to, a, b, pane, color, shownAt }], straight segments
  *   notes   [{ time, text }], news markers
  *   signals [{ i, side }]
  * `show(cut)` draws everything known at bar `cut` and nothing later.
@@ -181,9 +180,7 @@ export const lessonChart = (el, { bars, from, to, look = 'candles', log = false,
       const target = i + move;
       const value = line.values[i];
       if (value === null || target < from || target > end) continue;
-      const point = { time: bars[target].time, value };
-      if (line.hist) point.color = value < 0 ? COLOR.barDown : COLOR.barUp;
-      points.push(point);
+      points.push({ time: bars[target].time, value });
     }
     return points;
   };
@@ -205,16 +202,9 @@ export const lessonChart = (el, { bars, from, to, look = 'candles', log = false,
       return look === 'line' ? { time: b.time, value: b.close } : b;
     }));
 
-    for (const { line, link, series } of extra) {
-      if (link) {
-        series.setData(cut < link.shownAt ? [] : [
-          { time: bars[link.from].time, value: link.a },
-          { time: bars[link.to].time, value: link.b },
-        ]);
-      } else {
-        series.setData(pointsFor(line));
-        series.applyOptions({ visible: !hidden.has(line.key) });
-      }
+    for (const { line, series } of extra) {
+      series.setData(pointsFor(line));
+      series.applyOptions({ visible: !hidden.has(line.key) });
     }
 
     const strip = [];
@@ -241,22 +231,10 @@ export const lessonChart = (el, { bars, from, to, look = 'candles', log = false,
     const reach = Math.max(0, view.cloud?.shift ?? 0);
     end = Math.min(bars.length - 1, to + reach);
     extra.forEach(({ series }) => chart.removeSeries(series));
-    extra = [
-      ...view.lines.map((line) => ({
-        line,
-        series: line.hist
-          ? chart.addSeries(HistogramSeries, { priceLineVisible: false, lastValueVisible: false }, line.pane ?? 0)
-          : chart.addSeries(LineSeries, { ...quiet, color: line.color, lineWidth: line.width ?? 2 }, line.pane ?? 0),
-      })),
-      ...(view.links ?? []).map((link) => ({
-        link,
-        series: chart.addSeries(LineSeries, { ...quiet, color: link.color, lineWidth: 3, lineStyle: LineStyle.Dashed }, link.pane),
-      })),
-    ];
-    if (chart.panes().length > 1) {
-      chart.panes()[0].setStretchFactor(2.2);
-      chart.panes()[1].setStretchFactor(1);
-    }
+    extra = view.lines.map((line) => ({
+      line,
+      series: chart.addSeries(LineSeries, { ...quiet, color: line.color, lineWidth: line.width ?? 2 }),
+    }));
     show(cut);
   };
 

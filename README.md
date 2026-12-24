@@ -2,7 +2,7 @@
 
 An interactive introduction to reading price charts, written for people who trade on the news: https://pegahcarter.github.io/technical-analysis-intro/
 
-It covers what the research says, three moving average lessons, a gallery of other tools, three Ichimoku lessons, a short quiz, a live chart and a list of places to keep learning. Every lesson marks where its rule would have bought and sold. The examples were picked because they are clear, so they look better than an average trade would. This is for learning and is not financial advice.
+It covers what the research says, two moving average lessons, a gallery of other tools, three Ichimoku lessons, a short quiz, a live chart and a list of places to keep learning. Every lesson marks where its rule would have bought and sold. The examples were picked because they are clear, so they look better than an average trade would. This is for learning and is not financial advice.
 
 ## Run it
 

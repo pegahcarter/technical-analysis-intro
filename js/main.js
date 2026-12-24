@@ -64,7 +64,7 @@ const mountLesson = async (figure) => {
 
   const readout = node('p', { className: 'readout' });
   const legend = node('div', { className: 'legend' });
-  const canvas = node('div', { className: `canvas${figure.dataset.lesson === 'divergence' ? ' tall' : ''}` });
+  const canvas = node('div', { className: 'canvas' });
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', `${figure.dataset.title}. The buys and sells are listed in the table below the chart.`);
   const caption = node('div', { className: 'caption' });
@@ -152,7 +152,7 @@ const mountLesson = async (figure) => {
       return b;
     };
     legend.replaceChildren(
-      ...view.lines.map((l) => chip(l.key, l.name, l.color, l.hist ? 'block' : 'line')),
+      ...view.lines.map((l) => chip(l.key, l.name, l.color)),
       ...(view.cloud ? [chip('cloud', 'The cloud', '#a9d0b6', 'block')] : []),
       node('span', { className: 'key' }, node('i', { className: 'strip on' }), 'Own it', node('i', { className: 'strip' }), 'In cash'),
       ...(lesson.notes ?? []).map((n) => node('span', { className: 'key' }, node('i', { className: 'dot' }), n.text)),
@@ -173,7 +173,7 @@ const mountLesson = async (figure) => {
   };
 
   const refresh = () => {
-    view = lesson.view(bars, values, from);
+    view = lesson.view(bars, values);
     view.notes = lesson.notes;
     view.signals = signals(view.holding);
     list = view.signals.filter((s) => s.i >= from && s.i <= to);

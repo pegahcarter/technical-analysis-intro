@@ -1,4 +1,4 @@
-import { CLOUD_SHIFT, ichimoku, macd, sma } from './indicators.js';
+import { CLOUD_SHIFT, ichimoku, sma } from './indicators.js';
 
 // A rule turns price bars into `holding`: true while it owns the stock, null
 // while it has too little history to say. Every rule uses only bars up to the
@@ -19,43 +19,6 @@ export const crossover = (bars, fast, slow) => {
   const f = sma(close, fast);
   const s = sma(close, slow);
   return { fast: f, slow: s, holding: s.map((v, i) => (v === null || f[i] === null ? null : f[i] > v)) };
-};
-
-const pivots = (values, k, better) =>
-  values.flatMap((v, i) => {
-    if (i < k || i >= values.length - k) return [];
-    const around = values.slice(i - k, i + k + 1);
-    return around.every((x) => x === v || better(v, x)) ? [i] : [];
-  });
-
-// Price makes a new extreme and MACD does not. The signal waits `k` bars, which is
-// when the extreme is known to have held, and for MACD to be on the matching side
-// of its signal line. The rule starts at bar `from` already owning the stock, and
-// divergences before then are ignored.
-export const divergence = (bars, from = 0, k = 5) => {
-  const m = macd(bars.map((b) => b.close));
-  const find = (values, side) => {
-    const beyond = (a, b) => (side === 'buy' ? a < b : a > b);
-    const p = pivots(values, k, beyond);
-    return p.slice(1).flatMap((b, j) => {
-      const a = p[j];
-      if (!beyond(values[b], values[a]) || !beyond(m.line[a], m.line[b])) return [];
-      for (let at = b + k; at <= b + 3 * k && at < bars.length; at++) {
-        if (beyond(m.signal[at], m.line[at])) return [{ side, a, b, at }];
-      }
-      return [];
-    });
-  };
-  const found = [
-    ...find(bars.map((b) => b.low), 'buy'),
-    ...find(bars.map((b) => b.high), 'sell'),
-  ].filter((d) => d.at > from).sort((x, y) => x.at - y.at);
-  const holding = track(bars, null, (i, was) => {
-    if (i <= from) return i === from ? true : null;
-    const hit = found.find((d) => d.at === i);
-    return hit ? hit.side === 'buy' : was;
-  });
-  return { ...m, found, holding };
 };
 
 export const cloudBreak = (bars) => {

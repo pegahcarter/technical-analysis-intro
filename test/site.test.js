@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { bollinger, cmf, ema, ichimoku, renko, rsi, sma } from '../js/indicators.js';
+import { bollinger, cmf, ichimoku, renko, rsi, sma } from '../js/indicators.js';
 import { LESSONS, QUIZ } from '../js/lessons.js';
 import { crossover, score, signals } from '../js/rules.js';
 
@@ -16,7 +16,7 @@ const lessonSignals = (key) => {
   const bars = load(lesson.file);
   const from = barAt(bars, lesson.from);
   const values = Object.fromEntries((lesson.sliders ?? []).map((s) => [s.key, s.value]));
-  const { holding } = lesson.view(bars, values, from);
+  const { holding } = lesson.view(bars, values);
   return signals(holding)
     .filter((s) => s.i >= from && bars[s.i].time <= lesson.to)
     .map((s) => `${s.side} ${bars[s.i].time} ${bars[s.i].close}`);
@@ -28,7 +28,7 @@ test('indicators match ta-indicators', () => {
   const close = bars.map((b) => b.close);
   const bands = bollinger(close);
   const got = {
-    sma50: sma(close, 50), ema26: ema(close, 26), rsi14: rsi(close), cmf20: cmf(bars),
+    sma50: sma(close, 50), rsi14: rsi(close), cmf20: cmf(bars),
     upper: bands.upper, lower: bands.lower, ...ichimoku(bars),
   };
   for (const [name, values] of Object.entries(want)) {
@@ -41,11 +41,9 @@ test('indicators match ta-indicators', () => {
   assert.deepEqual(bricks.map((b) => b.close.toFixed(6)), want.brickCloses.map((v) => v.toFixed(6)));
 });
 
-// index.html quotes these dates and prices.
-test('each lesson gives the signals its text describes', () => {
+test('each lesson gives the expected signals', () => {
   assert.deepEqual(lessonSignals('average'), ['sell 2007-12-31 146.21', 'buy 2009-06-30 91.95']);
   assert.deepEqual(lessonSignals('crossover'), ['buy 2020-06-03 230.16', 'sell 2021-12-10 329.75', 'buy 2023-03-02 174.53']);
-  assert.deepEqual(lessonSignals('divergence'), ['sell 2021-12-23 143.93', 'buy 2022-11-18 36.59']);
   assert.deepEqual(lessonSignals('cloud'), ['buy 2020-04-17 111.85', 'sell 2021-11-12 208.3']);
   assert.deepEqual(lessonSignals('lines'), [
     'buy 2021-05-14 14.24', 'sell 2022-02-04 24.32', 'buy 2022-12-16 16.57',
@@ -59,7 +57,6 @@ test('quoted lows and gains match the data', () => {
   assert.equal(lowest('meta-daily', '2022-01-01', '2023-12-31'), 88.91);
   assert.equal((336.51 / lowest('qqq-weekly', '2022-01-28', '2023-05-19') - 1).toFixed(2), '0.29');
   assert.ok(Math.max(...load('pypl-weekly').filter((b) => b.time >= '2021-06-21' && b.time <= '2021-09-22').map((b) => b.close)) > 300);
-  assert.ok(Math.max(...load('shop-weekly').filter((b) => b.time > '2021-01-29').map((b) => b.high)) > 170);
 
   const news = (date) => {
     const bars = load('meta-daily');
@@ -93,9 +90,9 @@ test('no signal uses a later price', () => {
     const from = barAt(bars, lesson.from);
     const to = barAt(bars, lesson.to);
     const values = Object.fromEntries((lesson.sliders ?? []).map((s) => [s.key, s.value]));
-    const full = lesson.view(bars, values, from).holding;
+    const full = lesson.view(bars, values).holding;
     for (let end = from + 1; end <= to; end += 7) {
-      const known = lesson.view(bars.slice(0, end + 1), values, from).holding;
+      const known = lesson.view(bars.slice(0, end + 1), values).holding;
       assert.equal(known[end], full[end], `${key} at ${bars[end].time}`);
     }
   }

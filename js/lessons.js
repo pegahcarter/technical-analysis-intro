@@ -1,11 +1,9 @@
 import { CLOUD_SHIFT } from './indicators.js';
-import { aboveAverage, allAgree, cloudBreak, crossover, divergence, lineCross } from './rules.js';
+import { aboveAverage, allAgree, cloudBreak, crossover, lineCross } from './rules.js';
 
 const FAST = '#257de0';
 const SLOW = '#d9601a';
 const EXTRA = '#6a4ce2';
-const BUY = '#157f3b';
-const SELL = '#c0271a';
 
 const cloudLines = (r) => [
   { key: 'tenkan', name: 'Fast line (9 weeks)', color: FAST, values: r.tenkan },
@@ -13,7 +11,7 @@ const cloudLines = (r) => [
 ];
 const cloud = (r) => ({ a: r.nextA, b: r.nextB, shift: CLOUD_SHIFT });
 
-// Each `view` receives the bars, the slider values and the index of the first bar shown.
+// Each `view` receives the bars and the slider values.
 export const LESSONS = {
   average: {
     file: 'spy-monthly', symbol: 'AMEX:SPY', from: '2006-01-01', to: '2010-04-30',
@@ -45,32 +43,6 @@ export const LESSONS = {
     },
     buy: 'The fast line crossed above the slow line. Traders call this a golden cross.',
     sell: 'The fast line crossed below the slow line. Traders call this a death cross.',
-  },
-
-  divergence: {
-    file: 'shop-weekly', symbol: 'NASDAQ:SHOP', from: '2021-04-01', to: '2024-03-28',
-    view: (bars, _, from) => {
-      const r = divergence(bars, from);
-      const links = r.found.flatMap(({ side, a, b, at }) => {
-        const edge = side === 'buy' ? 'low' : 'high';
-        const shared = { from: a, to: b, shownAt: at, color: side === 'buy' ? BUY : SELL };
-        return [
-          { ...shared, a: bars[a][edge], b: bars[b][edge], pane: 0 },
-          { ...shared, a: r.line[a], b: r.line[b], pane: 1 },
-        ];
-      });
-      return {
-        holding: r.holding,
-        links,
-        lines: [
-          { key: 'hist', name: 'Gap between the two', color: '#a9d0b6', values: r.hist, pane: 1, hist: true },
-          { key: 'macd', name: 'MACD line', color: FAST, values: r.line, pane: 1 },
-          { key: 'signal', name: 'Signal line', color: SLOW, values: r.signal, pane: 1 },
-        ],
-      };
-    },
-    buy: 'Price made a lower low, MACD made a higher low, and the low held for five weeks. The selling is losing strength.',
-    sell: 'Price made a higher high, MACD made a lower high, and the high stood for five weeks. The buying is losing strength.',
   },
 
   cloud: {

@@ -121,12 +121,10 @@ i.bad { background: #d9601a; }
 .lesson figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; color: var(--ink); font-size: 1.1rem; }
 .readout { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 .canvas { height: 420px; }
-.canvas.tall { height: 560px; }
 .canvas.small { height: 230px; }
 .opening .canvas { height: 340px; }
 @media (max-width: 640px) {
   .canvas { height: 340px; }
-  .canvas.tall { height: 460px; }
 }
 
 .legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 1rem; }

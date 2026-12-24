@@ -6,7 +6,6 @@ const PRESETS = {
     { id: 'MASimple@tv-basicstudies', inputs: { length: 50 } },
     { id: 'MASimple@tv-basicstudies', inputs: { length: 200 } },
   ],
-  macd: ['MACD@tv-basicstudies'],
   ichimoku: ['IchimokuCloud@tv-basicstudies'],
 };
 

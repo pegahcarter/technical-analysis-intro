@@ -15,7 +15,6 @@ FILES = {
     # name: (ticker, period, first day, last day)
     "spy-monthly": ("SPY", "month", "1993-01-01", "2026-11-30"),
     "meta-daily": ("META", "day", "2019-04-01", "2024-06-28"),
-    "shop-weekly": ("SHOP", "week", "2018-01-01", "2024-03-29"),
     "pypl-weekly": ("PYPL", "week", "2017-09-01", "2024-12-27"),
     "nvda-weekly": ("NVDA", "week", "2019-06-03", "2025-09-26"),
     "qqq-weekly": ("QQQ", "week", "2017-01-02", "2025-06-27"),

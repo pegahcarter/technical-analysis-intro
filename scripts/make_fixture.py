@@ -15,7 +15,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 import pandas as pd
-from ta_indicators.indicators import Bollinger, Ichimoku, Renko, cmf, ema, rsi, sma
+from ta_indicators.indicators import Bollinger, Ichimoku, Renko, cmf, rsi, sma
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 rows = json.loads((ROOT / "data/aapl-daily.json").read_text())
@@ -38,7 +38,6 @@ def last(series, end=None):
 
 out = {
     "sma50": last(sma(df["close"], 50)),
-    "ema26": last(ema(df["close"], 26)),
     "rsi14": last(rsi(df["close"], 14)),
     "cmf20": last(cmf(df, 20)),
     "upper": last(bands["h_band"]),
