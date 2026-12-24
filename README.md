@@ -1,0 +1,36 @@
+# Intro to Technical Analysis
+
+An interactive introduction to reading price charts, written for people who trade on the news: https://pegahcarter.github.io/technical-analysis-intro/
+
+It covers what the research says, three moving average lessons, a gallery of other tools, three Ichimoku lessons, a short quiz and a live chart. Every lesson marks where its rule would have bought and sold. The examples were picked because they are clear, so they look better than an average trade would. This is for learning and is not financial advice.
+
+## Run it
+
+There is no build step. Serve the folder and open http://localhost:8123:
+
+```bash
+python3 -m http.server 8123
+```
+
+Run the tests (checked on Node 22):
+
+```bash
+node --test
+```
+
+## Layout
+
+- `index.html`: all of the text
+- `js/lessons.js`: the lesson and quiz examples
+- `js/rules.js`: the buy and sell rules, which only use prices known on that day
+- `js/indicators.js`: the indicator math, tested against [ta-indicators](https://github.com/pegahcarter/ta-indicators)
+- `js/chart.js`, `js/gallery.js`, `js/live.js`: the charts
+- `data/`: price history, written by `scripts/fetch_data.py`
+- `test/ta-indicators.json`: expected indicator values, written by `scripts/make_fixture.py`
+
+## Credits
+
+- Code: [MIT](LICENSE)
+- Charts: [TradingView Lightweight Charts](https://github.com/tradingview/lightweight-charts), Apache 2.0, in `vendor/`. The live chart is TradingView's Advanced Chart widget.
+- Font: Atkinson Hyperlegible Next, SIL Open Font License, in `fonts/`
+- Prices: Yahoo Finance, adjusted for splits and not for dividends. The MIT licence does not cover them.
