@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Technical Analysis</title>
+<meta name="description" content="A plain-English, interactive course in reading stock charts, for people who trade on the news. Moving averages, divergence and Ichimoku clouds, with real buy and sell points.">
+<meta property="og:title" content="Intro to Technical Analysis">
+<meta property="og:description" content="A plain-English, interactive course in reading stock charts, with real buy and sell points.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pegahcarter.github.io/technical-analysis-intro/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316202c'/%3E%3Cpath d='M5 22l7-8 5 4 10-11' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lessons</a>
+<nav class="parts" aria-label="Parts of the course">
+  <a href="#studies">Does it work?</a>
+  <a href="#averages">Moving averages</a>
+  <a href="#toolbox">Other tools</a>
+  <a href="#ichimoku">Ichimoku</a>
+  <a href="#practice">Practice</a>
+  <a href="#today">Live chart</a>
+</nav>
+
+<main id="main">
+
+<header class="opening">
+  <div class="words">
+    <h1>Intro to Technical Analysis</h1>
+    <p class="lead">On 3 February 2022, bad earnings news knocked 26% off Meta, the company that owns Facebook, in one day. A simple chart rule had said sell eight weeks earlier.</p>
+    <p>This is a short course in that kind of rule. It is written for people who trade on the news and want something steadier to lean on. You need no math, and every chart uses real prices.</p>
+    <p><a class="primary" href="#averages">Start with moving averages</a></p>
+  </div>
+  <figure>
+    <div id="opening-chart" class="canvas" role="img" aria-label="Meta share price from August 2021 to April 2022. The 50-day average crosses below the 200-day average on 10 December 2021, marked sell. The 26% fall comes on 3 February 2022."></div>
+    <figcaption>Meta, August 2021 to April 2022. Black is the price, blue is its 50-day average, orange is its 200-day average. The dot is the day of the bad news.</figcaption>
+  </figure>
+</header>
+
+<section id="studies">
+  <div class="words">
+    <h2>Does any of this work?</h2>
+    <p>Sometimes, and less than the people selling courses will tell you. In 2007 two researchers gathered 95 modern studies of technical analysis and counted the results.</p>
+  </div>
+  <figure class="tally">
+    <div class="squares" aria-hidden="true"><i class="good" style="--n:56"></i><i class="mixed" style="--n:19"></i><i class="bad" style="--n:20"></i></div>
+    <ul>
+      <li><i class="good"></i><strong>56</strong> found it made money</li>
+      <li><i class="mixed"></i><strong>19</strong> were mixed</li>
+      <li><i class="bad"></i><strong>20</strong> found it did not</li>
+    </ul>
+    <figcaption>The authors warn that many of the 95 had testing problems, such as picking the rule after seeing the prices. <a href="https://doi.org/10.1111/j.1467-6419.2007.00519.x">Park and Irwin, 2007</a></figcaption>
+  </figure>
+
+  <div class="words">
+    <h3>Buying what is in the news</h3>
+    <p>Ordinary investors tend to <a href="https://doi.org/10.1093/rfs/hhm079">buy the stocks that are in the news</a>, because those are the ones they notice. It has been a costly habit. The stocks Robinhood users bought most heavily each day went on to <a href="https://doi.org/10.1111/jofi.13183">trail the market by about 4.7% over the next 20 trading days</a>. Trading a lot hurts too: among 66,465 households, the most active traders <a href="https://doi.org/10.1111/0022-1082.00226">earned 11.4% a year while the market returned 17.9%</a>.</p>
+
+    <h3>Moving averages</h3>
+    <p>The best-known test ran simple moving average rules over the Dow from 1897 to 1986. Prices <a href="https://doi.org/10.1111/j.1540-6261.1992.tb04681.x">did better after buy signals than after sell signals</a>, and the ride was smoother. Then other researchers tried the best rule on the next ten years, and <a href="https://doi.org/10.1111/0022-1082.00163">the advantage was gone</a>.</p>
+    <p>What has held up better is protection. From 1901 to 2012, a 10-month average rule on the S&amp;P 500 cut the worst fall <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=962461">from 84% to 42%</a>.</p>
+
+    <h3>How often are you right?</h3>
+    <p>About half the time. A test of more than 18,000 trend trades in US stocks found that <a href="https://www.cis.upenn.edu/~mkearns/finread/trend.pdf">49.3% made money</a>. It still came out ahead, because the average winner was 2.56 times the size of the average loser. A <a href="https://concretumgroup.com/does-trend-following-still-work-on-stocks/">2025 follow-up</a> with 66,000 trades found that fewer than 7% of them produced most of the profit.</p>
+    <p class="point">So the skill is keeping losses small and letting the few big winners run. Being right every time is not on offer.</p>
+
+    <h3>Divergence</h3>
+    <p>The evidence here is thinner. MACD, the tool you will use to spot divergence, <a href="https://doi.org/10.1080/13504850600993598">beat buy-and-hold in most tests on 60 years of London prices</a>, but a follow-up in five other countries found it <a href="https://doi.org/10.3390/jrfm7010001">worked consistently in only two markets</a>. I could not find a solid study that tests divergence by itself. Treat it as a warning light and wait for price to confirm it.</p>
+  </div>
+</section>
+
+<section id="averages">
+  <div class="words">
+    <h2>Moving averages</h2>
+    <p>First, how to read the bars. Each one covers a day, a week or a month, and shows four prices.</p>
+  </div>
+  <figure class="candles">
+    <svg viewBox="0 0 520 210" role="img" aria-label="A hollow candle opens low and closes high, so price rose. A filled candle opens high and closes low, so price fell. The thin lines reach the highest and lowest prices.">
+      <g stroke="#5a6675" stroke-width="2">
+        <path d="M170 20V60M170 150V185M350 20V50M350 140V185"/>
+        <rect x="150" y="60" width="40" height="90" fill="#fff"/>
+        <rect x="330" y="50" width="40" height="90" fill="#8793a1"/>
+      </g>
+      <g font-size="16" fill="#16202c">
+        <g text-anchor="end"><text x="140" y="25">Highest</text><text x="140" y="66">Close</text><text x="140" y="156">Open</text><text x="140" y="190">Lowest</text></g>
+        <text x="380" y="25">Highest</text><text x="380" y="56">Open</text><text x="380" y="146">Close</text><text x="380" y="190">Lowest</text>
+      </g>
+      <g font-size="16" font-weight="700" fill="#16202c" text-anchor="middle"><text x="170" y="207">Rose</text><text x="350" y="207">Fell</text></g>
+    </svg>
+  </figure>
+  <div class="words">
+    <p>A moving average is the average of the last so many closing prices, redrawn each day. It smooths out the noise so you can see which way the stock is really heading.</p>
+  </div>
+
+  <article>
+    <div class="words">
+      <h3>One line: which side is price on?</h3>
+      <p>Look once a month. If the S&amp;P 500 closed above its 10-month average, own it. If it closed below, sit in cash. That is the whole rule.</p>
+    </div>
+    <div class="rules"><p class="buy"><strong>▲ Buy</strong> when a month closes above the line.</p><p class="sell"><strong>▼ Sell</strong> when a month closes below the line.</p></div>
+    <figure class="lesson" data-lesson="average" data-title="S&amp;P 500 fund (SPY), monthly"></figure>
+    <div class="words">
+      <p>The rule got out at $146 as 2007 ended. By February 2009 the fund had fallen to $74. The rule bought back in June at $92, well after the bottom and still 37% below where it sold.</p>
+      <p><strong>Try it:</strong> drag the slider. A short average reacts sooner and gives more false alarms. A long one is calmer and slower.</p>
+      <p>Here is the same rule over the fund’s full history. It moves with the slider.</p>
+      <div class="score" data-score="average"></div>
+      <p>With 10 months, the rule earned slightly less than never selling, and its worst fall was less than half as deep. That trade is the honest case for moving averages. The figures leave out dividends, taxes, trading costs and interest on cash.</p>
+      <p class="catch"><strong>The catch.</strong> This stretch is a clean one. In the months right after it, the rule sold twice and bought back at a higher price both times.</p>
+    </div>
+  </article>
+
+  <article>
+    <div class="words">
+      <h3>Two lines: the crossover</h3>
+      <p>Now use two averages of the same stock. The 50-day line shows the recent mood. The 200-day line shows the long trend. When they cross, the mood has changed enough to matter.</p>
+    </div>
+    <div class="rules"><p class="buy"><strong>▲ Buy</strong> when the fast line crosses above the slow line.</p><p class="sell"><strong>▼ Sell</strong> when the fast line crosses below the slow line.</p></div>
+    <figure class="lesson" data-lesson="crossover" data-title="Meta (META), daily"></figure>
+    <div class="words">
+      <p>The sell came at $330 on 10 December 2021. The headline came eight weeks later. The stock closed as low as $89 that November, and the lines crossed back up at $175 in March 2023.</p>
+      <p>Notice what the rule gave up: it sold below the top, and by the time it bought, the stock had nearly doubled from its low. Crossovers are always late. You are paying for confirmation.</p>
+      <p class="catch"><strong>The catch.</strong> The chart did not know the news was coming. Here the trend turned first. Other times the news lands first and the cross arrives after the damage. In a stock that drifts sideways, the lines cross back and forth and each trade loses a little.</p>
+    </div>
+  </article>
+
+  <article>
+    <div class="words">
+      <h3>Divergence: when price and strength disagree</h3>
+      <p>MACD measures the distance between a fast average and a slow one, so it shows how hard price is being pushed. The name is short for moving average convergence divergence.</p>
+      <p>Usually MACD and price move together. When price sets a new high and MACD does not, the push behind the move is fading. That disagreement is a divergence. Compare the slopes of the dashed lines.</p>
+    </div>
+    <div class="rules"><p class="buy"><strong>▲ Buy</strong> when price makes a lower low, MACD makes a higher low, and the low holds for five weeks.</p><p class="sell"><strong>▼ Sell</strong> when price makes a higher high, MACD makes a lower high, and the high stands for five weeks.</p></div>
+    <figure class="lesson" data-lesson="divergence" data-title="Shopify (SHOP), weekly, with MACD below"></figure>
+    <div class="words">
+      <p>In late 2021 Shopify reached a new high on a weaker push, and the rule sold at $144. In October 2022 it fell to a new low with far less force than in July, and the rule bought at $37.</p>
+      <p class="catch"><strong>The catch.</strong> Divergence is often early. In January 2021, just before this chart starts, the same pattern said sell at $110. The stock went on to pass $170.</p>
+    </div>
+  </article>
+</section>
+
+<section id="toolbox">
+  <div class="words">
+    <h2>What else is in the toolbox</h2>
+    <p>One stock, one year, six ways to look at it. This is Apple from December 2022 to November 2023. You do not need to learn these now. Just notice that each one asks a different question of the same prices.</p>
+  </div>
+  <div id="gallery" class="gallery"></div>
+</section>
+
+<section id="ichimoku">
+  <div class="words">
+    <h2>Ichimoku clouds</h2>
+    <p>Ichimoku looks complicated because it puts five lines on one chart. It comes from Japan, and the name means roughly “one look”. Once you know the parts, one look is all it takes. The next three charts add the parts one at a time.</p>
+    <p>The evidence is mixed here as well. A study of four stock indexes from 1995 to 2018 found that the standard settings <a href="https://doi.org/10.1002/ijfe.2067">did not make money consistently in the later years</a>, though some other settings did.</p>
+  </div>
+
+  <article>
+    <div class="words">
+      <h3>Just the cloud</h3>
+      <p>The cloud is a zone built from past highs and lows and drawn 26 weeks ahead. Above it, the trend is up. Below it, the trend is down. Inside it, nobody knows, so you do nothing.</p>
+    </div>
+    <div class="rules"><p class="buy"><strong>▲ Buy</strong> when a week closes above the cloud.</p><p class="sell"><strong>▼ Sell</strong> when a week closes below the cloud.</p></div>
+    <figure class="lesson" data-lesson="cloud" data-title="PayPal (PYPL), weekly"></figure>
+    <div class="words">
+      <p>The rule bought at $112 in April 2020 and sold at $208 in November 2021. In February 2022 a poor forecast took 25% off the stock in a day. It later closed a week as low as $50, and the rule stayed out the whole way down.</p>
+      <p class="catch"><strong>The catch.</strong> PayPal had been above $300 that summer. The cloud gives back a lot of profit before it says sell.</p>
+    </div>
+  </article>
+
+  <article>
+    <div class="words">
+      <h3>The two lines</h3>
+      <p>This is the crossover again. The fast line is the middle of the last 9 weeks’ range, and the slow line is the middle of the last 26. They turn sooner than the cloud does.</p>
+    </div>
+    <div class="rules"><p class="buy"><strong>▲ Buy</strong> when the fast line crosses above the slow line.</p><p class="sell"><strong>▼ Sell</strong> when the fast line crosses below the slow line.</p></div>
+    <figure class="lesson" data-lesson="lines" data-title="Nvidia (NVDA), weekly"></figure>
+    <div class="words">
+      <p>The rule made three trades here. The first made 71%, the second 195% and the third 148%. The price scale on this chart is stretched so that equal percentage moves look equally tall. Prices are adjusted for Nvidia’s stock splits.</p>
+      <p class="catch"><strong>The catch.</strong> The sell in December 2023 was a false alarm. The rule bought back three weeks later at almost the same price. Nvidia was also one of the great winners of these years, and most stocks will not treat you this well.</p>
+    </div>
+  </article>
+
+  <article>
+    <div class="words">
+      <h3>Everything at once</h3>
+      <p>Now ask four questions and buy only when every answer is yes. Move your finger or mouse across the chart and watch the checklist change.</p>
+    </div>
+    <div class="rules"><p class="buy"><strong>▲ Buy</strong> when all four checks pass.</p><p class="sell"><strong>▼ Sell</strong> when price and the fast line are both below the slow line.</p></div>
+    <figure class="lesson" data-lesson="agree" data-title="Nasdaq 100 fund (QQQ), weekly"></figure>
+    <div class="words">
+      <p>There are three signals in six years. The rule held from April 2019 to January 2022 for a gain of 91%, right through the crash of March 2020, and sat out most of the 2022 decline.</p>
+      <p class="catch"><strong>The catch.</strong> More checks mean fewer trades and later ones. By the time all four agreed in May 2023, the fund was already 29% above its low.</p>
+    </div>
+  </article>
+</section>
+
+<section id="choose">
+  <div class="words">
+    <h2>Pick one and get good at it</h2>
+    <p>You have now seen one line, two lines and five. More lines did not make anyone smarter. They suit different people. Choose the one you will still follow on a bad day, and learn how it behaves when it is wrong.</p>
+  </div>
+  <div class="scroll"><table class="choose">
+    <thead><tr><th scope="col">If you…</th><th scope="col">Try</th><th scope="col">How often to look</th></tr></thead>
+    <tbody>
+      <tr><td>want the least to think about</td><td><a href="#averages">One moving average</a></td><td>Once a month</td></tr>
+      <tr><td>want a clear yes or no on single stocks</td><td>The 50 and 200-day crossover</td><td>Once a week</td></tr>
+      <tr><td>like spotting turns early and can stand being wrong</td><td>MACD divergence</td><td>Once a week</td></tr>
+      <tr><td>like a full picture and do not mind more detail</td><td><a href="#ichimoku">Ichimoku</a></td><td>Once a week</td></tr>
+    </tbody>
+  </table></div>
+  <div class="words">
+    <h3>Whichever you pick</h3>
+    <ol>
+      <li>Write down what would make you sell before you buy.</li>
+      <li>Keep each trade small enough that being wrong is boring.</li>
+      <li>When news breaks, open the chart first. If your rule has not changed, neither do you.</li>
+      <li>Follow the rule on paper for 20 signals before you use real money.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="words">
+    <h2>Your turn</h2>
+    <p>Three real charts, each stopped on a real day. Use the crossover rule: buy if the blue line has just crossed above the orange one, sell if it has just crossed below.</p>
+  </div>
+  <div id="quiz" class="quiz"></div>
+</section>
+
+<section id="today">
+  <div class="words">
+    <h2>Now try a stock you follow</h2>
+    <p>This is TradingView with current prices. Click the ticker at the top left of the chart to change it.</p>
+  </div>
+  <div id="live">
+    <div class="presets" role="group" aria-label="Tools to show on the chart">
+      <button type="button" data-preset="averages">Moving averages</button>
+      <button type="button" data-preset="macd">MACD</button>
+      <button type="button" data-preset="ichimoku">Ichimoku</button>
+    </div>
+    <div class="live-frame"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="words">
+    <h2>About these charts</h2>
+    <p>The arrows are placed by code that applies each rule to the closing price, using only what was known that day. The examples were picked because they are clear, so they look better than an average trade would. Prices are adjusted for splits and not for dividends.</p>
+    <p>This page is for learning. It is not financial advice, and past prices do not tell you what a stock will do next.</p>
+    <p>Lesson charts use <a href="https://www.tradingview.com/lightweight-charts/">TradingView Lightweight Charts™</a>, copyright © 2025 <a href="https://www.tradingview.com/">TradingView, Inc.</a> Price history is from Yahoo Finance. The math follows <a href="https://github.com/pegahcarter/ta-indicators">ta-indicators</a>. The code is <a href="https://github.com/pegahcarter/technical-analysis-intro">on GitHub</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
