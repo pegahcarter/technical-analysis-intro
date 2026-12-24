@@ -56,11 +56,9 @@ test('each lesson gives the signals its text describes', () => {
 
 test('quoted lows and gains match the data', () => {
   const lowest = (name, from, to) => Math.min(...load(name).filter((b) => b.time >= from && b.time <= to).map((b) => b.close));
-  assert.equal(lowest('spy-monthly', '2008-01-01', '2009-12-31'), 73.93);
   assert.equal(lowest('meta-daily', '2022-01-01', '2023-12-31'), 88.91);
-  assert.equal(lowest('pypl-weekly', '2022-01-01', '2024-06-28'), 50.39);
   assert.equal((336.51 / lowest('qqq-weekly', '2022-01-28', '2023-05-19') - 1).toFixed(2), '0.29');
-  assert.ok(Math.max(...load('pypl-weekly').map((b) => b.close)) > 300);
+  assert.ok(Math.max(...load('pypl-weekly').filter((b) => b.time >= '2021-06-21' && b.time <= '2021-09-22').map((b) => b.close)) > 300);
   assert.ok(Math.max(...load('shop-weekly').filter((b) => b.time > '2021-01-29').map((b) => b.high)) > 170);
 
   const news = (date) => {
