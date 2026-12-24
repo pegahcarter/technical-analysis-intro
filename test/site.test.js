@@ -4,6 +4,7 @@ import test from 'node:test';
 
 import { bollinger, cmf, ichimoku, renko, rsi, sma } from '../js/indicators.js';
 import { LESSONS, QUIZ } from '../js/lessons.js';
+import { sectionAt } from '../js/progress.js';
 import { crossover, score, signals } from '../js/rules.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
@@ -96,4 +97,8 @@ test('no signal uses a later price', () => {
       assert.equal(known[end], full[end], `${key} at ${bars[end].time}`);
     }
   }
+});
+
+test('the toolbar follows the page', () => {
+  assert.deepEqual([50, 100, 250, 900].map((line) => sectionAt([100, 200, 300], line)), [-1, 0, 1, 2]);
 });

@@ -25,6 +25,7 @@ node --test
 - `js/rules.js`: the buy and sell rules, which only use prices known on that day
 - `js/indicators.js`: the indicator math, tested against [ta-indicators](https://github.com/pegahcarter/ta-indicators)
 - `js/chart.js`, `js/gallery.js`, `js/live.js`: the charts
+- `js/progress.js`: the section toolbar
 - `data/`: price history, written by `scripts/fetch_data.py`
 - `test/ta-indicators.json`: expected indicator values, written by `scripts/make_fixture.py`
 

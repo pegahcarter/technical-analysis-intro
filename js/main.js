@@ -2,6 +2,7 @@ import { barAt, day, lessonChart, loadBars, money, percent } from './chart.js';
 import { drawGallery, drawOpening } from './gallery.js';
 import { CHECKS, LESSONS, QUIZ } from './lessons.js';
 import { mountLive } from './live.js';
+import { mountProgress } from './progress.js';
 import { crossover, score, signals } from './rules.js';
 
 const node = (tag, props = {}, ...children) => {
@@ -271,6 +272,8 @@ const failed = (el) => (error) => {
   console.error(error);
   el.append(node('p', { className: 'error', textContent: 'This chart did not load. Refresh the page to try again.' }));
 };
+
+mountProgress(document.querySelector('.parts'), document.querySelector('main'));
 
 for (const button of document.querySelectorAll('[data-copy]')) {
   const source = document.getElementById(button.dataset.copy);
