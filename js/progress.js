@@ -1,9 +1,30 @@
-// The section toolbar.
+// The section toolbar and the reading time meter.
+const WORDS_PER_MINUTE = 200;
+// Chart internals and generated tables are looked at, not read through.
+const NOT_READING = '.canvas, .legend, .controls, .log, .live-frame, button, script, [hidden]';
 
 /** Index of the last top at or above `line`, or -1 before the first one. */
 export const sectionAt = (tops, line) => tops.findLastIndex((top) => top <= line);
 
+/** Words in blocks that end below `line`. */
+export const wordsLeft = (blocks, line) => blocks.reduce((sum, b) => (b.bottom > line ? sum + b.words : sum), 0);
+
+export const timeLeft = (words) => (words ? `${Math.ceil(words / WORDS_PER_MINUTE)} min left` : 'Finished');
+
 const el = (tag, props) => Object.assign(document.createElement(tag), props);
+
+const readingBlocks = (root) => {
+  const blocks = [];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const { data, parentElement } = walker.currentNode;
+    const words = data.match(/\S+/g)?.length;
+    if (words && !parentElement.closest(NOT_READING)) {
+      blocks.push({ words, bottom: parentElement.getBoundingClientRect().bottom + scrollY });
+    }
+  }
+  return blocks;
+};
 
 const mountToolbar = (nav) => {
   const track = nav.querySelector('.track');
@@ -48,8 +69,36 @@ const mountToolbar = (nav) => {
   };
 };
 
+const mountMeter = (main) => {
+  const meter = el('div', { className: 'meter', role: 'progressbar', ariaLabel: 'Reading progress' });
+  const fill = el('i');
+  const label = el('span');
+  meter.append(fill, label);
+  document.body.append(meter);
+
+  let blocks = [];
+  let total = 0;
+  return {
+    resize() {
+      blocks = readingBlocks(main);
+      total = wordsLeft(blocks, -Infinity);
+    },
+    update() {
+      // The line runs from the top of the screen to the bottom, so nothing is read at the start and all of it is at the end.
+      const last = main.offsetTop + main.offsetHeight - innerHeight;
+      const part = Math.min(1, scrollY / last);
+      const left = part === 1 ? 0 : wordsLeft(blocks, scrollY + innerHeight * part);
+      const done = Math.round(100 * (1 - left / total));
+      fill.style.height = `${done}%`;
+      meter.ariaValueNow = String(done);
+      meter.ariaValueText = timeLeft(left);
+      label.textContent = timeLeft(left);
+    },
+  };
+};
+
 export const mountProgress = (nav, main) => {
-  const parts = [mountToolbar(nav)];
+  const parts = [mountToolbar(nav), mountMeter(main)];
   let resized = true;
   let queued = false;
   const run = () => {

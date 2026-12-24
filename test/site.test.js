@@ -4,7 +4,7 @@ import test from 'node:test';
 
 import { bollinger, cmf, ichimoku, renko, rsi, sma } from '../js/indicators.js';
 import { LESSONS, QUIZ } from '../js/lessons.js';
-import { sectionAt } from '../js/progress.js';
+import { sectionAt, timeLeft, wordsLeft } from '../js/progress.js';
 import { crossover, score, signals } from '../js/rules.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
@@ -99,6 +99,8 @@ test('no signal uses a later price', () => {
   }
 });
 
-test('the toolbar follows the page', () => {
+test('the toolbar follows the page and the meter counts down', () => {
   assert.deepEqual([50, 100, 250, 900].map((line) => sectionAt([100, 200, 300], line)), [-1, 0, 1, 2]);
+  const blocks = [{ words: 300, bottom: 100 }, { words: 101, bottom: 200 }];
+  assert.deepEqual([0, 100, 200].map((line) => timeLeft(wordsLeft(blocks, line))), ['3 min left', '1 min left', 'Finished']);
 });
