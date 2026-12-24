@@ -99,6 +99,17 @@ test('no signal uses a later price', () => {
   }
 });
 
+test('the share preview exists and has the size its tags give', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const tag = (name) => html.match(new RegExp(`<meta property="${name}" content="([^"]*)">`))?.[1];
+  const [page, image] = [tag('og:url'), tag('og:image')];
+  assert.ok(image.startsWith(page), `${image} is not under ${page}`);
+  const png = readFileSync(new URL(`../${image.slice(page.length)}`, import.meta.url));
+  assert.equal(png.toString('latin1', 1, 4), 'PNG');
+  // A PNG header holds the width at byte 16 and the height at byte 20.
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [tag('og:image:width'), tag('og:image:height')].map(Number));
+});
+
 test('the toolbar follows the page and the meter counts down', () => {
   assert.deepEqual([50, 100, 250, 900].map((line) => sectionAt([100, 200, 300], line)), [-1, 0, 1, 2]);
   const blocks = [{ words: 300, bottom: 100 }, { words: 101, bottom: 200 }];
