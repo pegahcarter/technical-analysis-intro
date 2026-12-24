@@ -68,12 +68,12 @@ article h3 { margin-top: 0; font-size: 1.7rem; }
 .parts :focus-visible { outline-color: #fff; }
 
 /* Opening */
-.opening { display: grid; gap: 32px; padding-top: 56px; }
+.opening { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 56px; }
 .lead { font-size: 1.35rem; line-height: 1.45; }
 .opening figure { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; }
 .opening figcaption { padding-top: 10px; }
 @media (min-width: 900px) {
-  .opening { grid-template-columns: 5fr 6fr; align-items: center; }
+  .opening { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
 }
 figcaption { color: var(--muted); font-size: 1rem; line-height: 1.45; }
 
