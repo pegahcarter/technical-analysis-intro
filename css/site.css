@@ -40,6 +40,7 @@ a:hover { text-decoration-thickness: 2px; }
 ol { padding-left: 1.3em; }
 li { margin: .4em 0; }
 figure { margin: 0; }
+code { font-size: .9em; overflow-wrap: anywhere; }
 [hidden] { display: none !important; }
 
 .skip { position: absolute; left: -999px; }
@@ -199,6 +200,9 @@ thead th { color: var(--muted); font-weight: 500; }
 .live-frame { position: relative; height: 620px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
 .live-frame::before { content: "Loading TradingView…"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
 .live-frame > div { position: relative; width: 100%; height: 100%; }
+
+/* Workstation */
+.paste { margin: 14px 0; padding: 16px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; font-size: 1rem; line-height: 1.5; }
 
 .error { color: var(--sell); }
 footer { margin-top: 96px; padding-top: 40px; padding-bottom: 72px; border-top: 1px solid var(--rule); font-size: 1rem; }

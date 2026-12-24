@@ -264,6 +264,32 @@
   </div>
 </section>
 
+<section id="workstation">
+  <div class="words">
+    <h2>Set up your workstation</h2>
+    <p>You can do everything above with the computer you have. These three are for when you want to go faster. Claude has a free plan, and the other two cost money.</p>
+    <ol>
+      <li><strong>Use Claude for research and strategy.</strong> Here's my referral <a href="https://claude.ai/referral/BjvvwjFd2A?s=claude_ai">link</a> for a free week. Paste this into a new chat:
+        <div class="paste">
+          <p id="claude-prompt">I am learning one rule: buy when the 50-day average ends the day above the 200-day average, and sell when it ends the day below it. Help me test it on AMZN daily prices in TradingView, putting all the money in each trade and charging 0.1% per trade. Then test 20/100 and 100/300 the same way. If you are connected to my TradingView, run the tests yourself in 8 requests or fewer. If not, write me one Pine Script strategy named Average cross test. Make the two lengths settings, and show the results in a table with a solid white background and dark text, so the chart does not show through. Tell me step by step what to click, then wait for me to send you the results. Do not guess any numbers. Then show one table with the return per year, worst fall, number of trades and share of winners, next to simply holding AMZN. Walk me through the worst trade. Tell me what the 50/200 rule says today and how far apart the two averages are. Finish with the best reasons not to trust these results. Use plain words.</p>
+          <button type="button" class="primary" data-copy="claude-prompt">Copy the prompt</button>
+        </div>
+        <p>A free TradingView account is enough. Claude writes a script, and you run it like this:</p>
+        <ol>
+          <li>Open <a href="https://www.tradingview.com/chart/?symbol=NASDAQ%3AAMZN">AMZN in TradingView</a>. The chart interval is on the top toolbar. Set it to 1D, which means 1 day. It may show as just D. Leave the 1D at the bottom of the chart alone, because that one zooms in on a single day.</li>
+          <li>Click the dots at the bottom of the far right toolbar, then click Pine Editor.</li>
+          <li>Replace what is there with Claude's script, then click Add to chart. A table with the 50/200 results appears on the chart. Take a screenshot of it.</li>
+          <li>Under the chart, click the arrow next to “Average cross test”, then click Settings. Change the lengths to 20 and 100 and take another screenshot. Do the same with 100 and 300.</li>
+          <li>Send Claude all three screenshots.</li>
+        </ol>
+        <p>Change AMZN to any stock or fund you know. Claude can be wrong, so check a few of the trades on the chart yourself.</p>
+        <p>With a paid TradingView plan, Claude can run the tests for you. Open <a href="https://claude.ai/customize/connectors">Claude's connectors page</a>, find TradingView and connect it. In the menu, that page is under Plugins or Customize. If TradingView is not listed, choose Add, then Add custom connector, and enter <code>https://mcp.tradingview.com/mcp</code>.</p></li>
+      <li><strong>Get a 4K ultrawide monitor.</strong> <a href="https://a.co/d/0gEr6RGi">This one on Amazon</a> has room for a long stretch of prices, or for a daily and a weekly chart side by side, without squeezing the candles.</li>
+      <li><strong>Pay for TradingView once you use it every week.</strong> Essential, the cheapest <a href="https://www.tradingview.com/pricing/">paid plan</a>, does two things the free one does not. It connects to Claude, so Claude can run your tests for you, with 10 requests a day. It also shows two charts in one tab instead of one. <a href="https://www.tradingview.com/blog/en/tradingview-mcp-server-public-beta-60864/">TradingView's article</a> explains how to connect Claude and what you can ask it.</li>
+    </ol>
+  </div>
+</section>
+
 </main>
 
 <footer>

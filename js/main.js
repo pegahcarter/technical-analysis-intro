@@ -272,6 +272,19 @@ const failed = (el) => (error) => {
   el.append(node('p', { className: 'error', textContent: 'This chart did not load. Refresh the page to try again.' }));
 };
 
+for (const button of document.querySelectorAll('[data-copy]')) {
+  const source = document.getElementById(button.dataset.copy);
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      getSelection().selectAllChildren(source);
+      button.textContent = 'Selected. Now press copy';
+    }
+  };
+}
+
 await document.fonts.load('16px "Atkinson Hyperlegible Next"').catch(() => {});
 document.querySelectorAll('[data-lesson]').forEach((el) => mountLesson(el).catch(failed(el)));
 const quiz = document.querySelector('#quiz');
