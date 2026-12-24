@@ -4,6 +4,8 @@
 
 An interactive introduction to reading price charts, written for people who trade on the news: https://pegahcarter.github.io/technical-analysis-intro/
 
+[![A chart of Meta's share price from 2020 to 2024 with its 50-day and 200-day averages. Arrows mark where the crossover rule bought in June 2020, sold in December 2021 and bought again in March 2023.](images/preview.png)](https://pegahcarter.github.io/technical-analysis-intro/#averages)
+
 It covers what the research says, two moving average lessons, a gallery of other tools, three Ichimoku lessons, a short quiz, a live chart, a list of places to keep learning and a suggested workstation. Every lesson marks where its rule would have bought and sold. The examples were picked because they are clear, so they look better than an average trade would. This is for learning and is not financial advice.
 
 ## Run it
