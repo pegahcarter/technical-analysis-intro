@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.9"
-# dependencies = ["ta-indicators==1.0.1"]
+# dependencies = ["ta-indicators==1.1.0"]
 # ///
 """Write test/ta-indicators.json: what ta-indicators gives for data/aapl-daily.json.
 
