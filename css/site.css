@@ -83,6 +83,7 @@ article h3 { margin-top: 0; font-size: 1.7rem; }
 }
 
 /* Opening */
+.note { margin: 28px 0 0; padding: 14px 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; }
 .opening { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 56px; }
 .lead { font-size: 1.35rem; line-height: 1.45; }
 .opening figure { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; }
